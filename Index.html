@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resort Food Ordering Service</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <header class="bg-gradient-to-r from-cyan-700 to-blue-850 text-white py-6 px-4 shadow-lg text-center">
+        <h1 class="text-3xl font-bold tracking-wide">ISLAND RESORT DINING</h1>
+        <p class="text-cyan-100 text-sm mt-1">บริการสั่งอาหารส่งตรงถึงห้องพักของคุณ</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-6">
+            
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span class="bg-cyan-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm">1</span>
+                    กรุณาเลือกที่พักของคุณ
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-2">Water Villa Zone (หลังที่ 1 - 5)</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectRoom('Water Villa', 1)" class="room-btn border border-slate-200 px-4 py-2 rounded-xl hover:border-cyan-500 hover:bg-cyan-50 transition cursor-pointer" data-zone="Water Villa" data-room="1">หลังที่ 1</button>
+                            <button onclick="selectRoom('Water Villa', 2)" class="room-btn border border-slate-200 px-4 py-2 rounded-xl hover:border-cyan-500 hover:bg-cyan-50 transition cursor-pointer" data-zone="Water Villa" data-room="2">หลังที่ 2</button>
+                            <button onclick="selectRoom('Water Villa', 3)" class="room-btn border border-slate-200 px-4 py-2 rounded-xl hover:border-cyan-500 hover:bg-cyan-50 transition cursor-pointer" data-zone="Water Villa" data-room="3">หลังที่ 3</button>
+                            <button onclick="selectRoom('Water Villa', 4)" class="room-btn border border-slate-200 px-4 py-2 rounded-xl hover:border-cyan-500 hover:bg-cyan-50 transition cursor-pointer" data-zone="Water Villa" data-room="4">หลังที่ 4</button>
+                            <button onclick="selectRoom('Water Villa', 5)" class="room-btn border border-slate-200 px-4 py-2 rounded-xl hover:border-cyan-500 hover:bg-cyan-50 transition cursor-pointer" data-zone="Water Villa" data-room="5">หลังที่ 5</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-2">Coral Cabana Zone (หลังที่ 1 - 18)</label>
+                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                            <script>
+                                for(let i=1; i<=18; i++) {
+                                    document.write(`<button onclick="selectRoom('Coral Cabana', ${i})" class="room-btn border border-slate-200 p-2 rounded-xl text-center hover:border-cyan-500 hover:bg-cyan-50 transition cursor-pointer" data-zone="Coral Cabana" data-room="${i}">หลังที่ ${i}</button>`);
+                                }
+                            </script>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="room-display" class="mt-4 p-3 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium text-center hidden">
+                    คุณกำลังสั่งอาหารไปที่: <span id="selected-location" class="text-cyan-700 font-bold"></span>
+                </div>
+            </section>
+
+            <section id="menu-section" class="opacity-40 pointer-events-none transition-opacity duration-300">
+                <div class="bg-yellow-50 border border-yellow-200 p-3 rounded-xl mb-4 text-sm text-yellow-800 flex items-center gap-2">
+                    ℹ️ กรุณาเลือกที่พักด้านบนก่อน เพื่อเริ่มต้นเลือกเมนูอาหาร
+                </div>
+
+                <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="bg-cyan-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm">2</span>
+                    เลือกรายการอาหาร
+                </h2>
+
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-red-600 border-b pb-2 mb-4">🍕 ครัว Napolitana Pizza and Pasta's <span class="text-xs text-slate-400 font-normal">(ทุกเมนูรวมโค้ก 1 แก้ว)</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="kitchen-pizza"></div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-amber-600 border-b pb-2 mb-4">🍔 ครัว BURGER JOINT</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="kitchen-burger"></div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-emerald-600 border-b pb-2 mb-4">🥙 ครัว PROUD CUISINE</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="kitchen-proud"></div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-indigo-600 border-b pb-2 mb-4">🍛 ครัว Thai & International Eats</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="kitchen-thai"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="lg:col-span-1">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 sticky top-6 space-y-6">
+                <h2 class="text-xl font-bold text-slate-900 pb-3 border-b">🛒 ตะกร้าสินค้าของคุณ</h2>
+                
+                <div class="text-sm text-slate-600">
+                    สถานที่จัดส่ง: <span id="cart-room" class="font-bold text-slate-800">ยังไม่ได้เลือกที่พัก</span>
+                </div>
+
+                <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                    <p class="text-slate-400 text-sm text-center py-4">ยังไม่มีอาหารในตะกร้า</p>
+                </div>
+
+                <hr class="border-slate-150">
+
+                <div class="space-y-2">
+                    <div class="flex justify-between text-slate-600">
+                        <span>ยอดรวม</span>
+                        <span id="total-price">0 บ.</span>
+                    </div>
+                    <div id="minimum-alert" class="text-xs text-red-500 font-medium bg-red-50 p-2 rounded-lg">
+                        ⚠️ ยอดสั่งซื้อขั้นต่ำ 1,000 บาท จึงจะสามารถชำระเงินได้
+                    </div>
+                </div>
+
+                <div id="payment-section" class="opacity-40 pointer-events-none space-y-4">
+                    <label class="block text-sm font-medium text-slate-700">ช่องทางการชำระเงิน</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="border p-3 rounded-xl flex items-center gap-2 cursor-pointer text-sm hover:bg-slate-50">
+                            <input type="radio" name="payment-method" value="QR Code" checked> QR Code
+                        </label>
+                        <label class="border p-3 rounded-xl flex items-center gap-2 cursor-pointer text-sm hover:bg-slate-50">
+                            <input type="radio" name="payment-method" value="Credit Card"> Credit Card
+                        </label>
+                        <label class="border p-3 rounded-xl flex items-center gap-2 cursor-pointer text-sm hover:bg-slate-50">
+                            <input type="radio" name="payment-method" value="Wechat"> WeChat
+                        </label>
+                        <label class="border p-3 rounded-xl flex items-center gap-2 cursor-pointer text-sm hover:bg-slate-50">
+                            <input type="radio" name="payment-method" value="Alipay"> Alipay
+                        </label>
+                    </div>
+
+                    <button onclick="checkout()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition cursor-pointer text-center">
+                        ชำระเงินเรียบร้อย
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const menuData = {
+            pizza: [
+                { id: 'p1', name: 'Margherita', price: 425 },
+                { id: 'p2', name: 'Beef Salami', price: 435 },
+                { id: 'p3', name: 'Creamy Truffle', price: 515 },
+                { id: 'p4', name: 'BBQ Chicken', price: 425 },
+                { id: 'p5', name: 'Four Cheese', price: 495 },
+                { id: 'p6', name: 'Veggie Supreme', price: 415 },
+                { id: 'p7', name: 'Pasta Pomodoro', price: 299 },
+                { id: 'p8', name: 'Pasta Cabonara Smoked Chicken', price: 360 }
+            ],
+            burger: [
+                { id: 'b1', name: 'NORA CHICKEN BURGER', price: 319 },
+                { id: 'b2', name: 'THE VILLAGE BEEF BURGER', price: 349 },
+                { id: 'b3', name: 'FISH&CHIPS BURGER', price: 349 },
+                { id: 'b4', name: 'COMBOSET BEEFBURGER+COKE', price: 399 },
+                { id: 'b5', name: 'Surf&Turf Burger', price: 369 },
+                { id: 'b6', name: 'THE VILLAGE BEEF GURGER EXTRA', price: 419 },
+                { id: 'b7', name: 'MEAT ZERO BURGER', price: 389 },
+                { id: 'b8', name: 'CHICKEN NUGGETS WITH FRIES', price: 150 },
+                { id: 'b9', name: 'CHICKEN POPS WILL FRIES', price: 150 },
+                { id: 'b10', name: 'FRENCH FRIES', price: 150 }
+            ],
+            proud: [
+                { id: 'pr1', name: 'CHICKEN SHAWARMA', price: 399 },
+                { id: 'pr2', name: 'KABSA CHICKEN KEBAB', price: 399 },
+                { id: 'pr3', name: 'KABSA CHICKEN KEBAB FETA SALAD', price: 409 },
+                { id: 'pr4', name: 'SPICED FALAFEL', price: 389 },
+                { id: 'pr5', name: 'BEEF KEBAB WITH GRILLED EGGPLANT', price: 429 },
+                { id: 'pr6', name: 'SPICED BEEF KEBAB', price: 429 },
+                { id: 'pr7', name: 'FALAFEL PLATTER', price: 499 },
+                { id: 'pr8', name: 'ARABIAN CHICKEN KABSA RICE', price: 379 }
+            ],
+            thai: [
+                { id: 't1', name: 'Pad Thai', price: 279 },
+                { id: 't2', name: 'Pad Thai - Tofu', price: 169 },
+                { id: 't3', name: 'Massaman Chicken', price: 220 },
+                { id: 't4', name: 'Spicy&Sour Soup with Shrimp', price: 189 },
+                { id: 't5', name: 'Thai Green Curry with Chicken', price: 179 },
+                { id: 't6', name: 'Pad kaprow Chicken', price: 150 },
+                { id: 't7', name: 'Hainanese Chicken Rice', price: 150 },
+                { id: 't8', name: 'Salmon Poke Plate', price: 299 },
+                { id: 't9', name: 'Saba Poke Plate', price: 259 },
+                { id: 't10', name: 'Chicken Katsu & Rice+Soup+Salad', price: 329 },
+                { id: 't11', name: 'Chicken Ramen', price: 199 }
+            ]
+        };
+
+        let selectedZone = '';
+        let selectedRoomNumber = '';
+        let cart = {};
+
+        // ระบบเลือกห้องพัก
+        function selectRoom(zone, roomNum) {
+            selectedZone = zone;
+            selectedRoomNumber = roomNum;
+
+            // ไฮไลท์ปุ่มที่เลือก
+            document.querySelectorAll('.room-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-600', 'text-white', 'border-cyan-600');
+                if(btn.getAttribute('data-zone') === zone && btn.getAttribute('data-room') === String(roomNum)) {
+                    btn.classList.add('bg-cyan-600', 'text-white', 'border-cyan-600');
+                }
+            });
+
+            // เปิดให้เลือกเมนูอาหาร
+            const menuSection = document.getElementById('menu-section');
+            menuSection.classList.remove('opacity-40', 'pointer-events-none');
+            
+            // อัปเดตการแสดงผลในหน้าเว็บ
+            document.getElementById('room-display').classList.remove('hidden');
+            document.getElementById('selected-location').innerText = `${zone} หลังที่ ${roomNum}`;
+            document.getElementById('cart-room').innerText = `${zone} หลังที่ ${roomNum}`;
+        }
+
+        // ฟังก์ชันสร้าง UI เมนูอาหาร
+        function renderMenu(kitchenKey, containerId) {
+            const container = document.getElementById(containerId);
+            menuData[kitchenKey].forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = "flex justify-between items-center p-3 border border-slate-100 rounded-xl hover:bg-slate-50 transition";
+                itemEl.innerHTML = `
+                    <div>
+                        <h4 class="font-medium text-slate-800 text-sm sm:text-base">${item.name}</h4>
+                        <p class="text-cyan-600 text-sm font-semibold">${item.price} บ.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('${item.id}', -1, '${item.name}', ${item.price})" class="w-8 h-8 rounded-lg bg-slate-150 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-200 cursor-pointer">-</button>
+                        <span id="qty-${item.id}" class="w-6 text-center font-medium text-sm">0</span>
+                        <button onclick="changeQty('${item.id}', 1, '${item.name}', ${item.price})" class="w-8 h-8 rounded-lg bg-cyan-100 flex items-center justify-center font-bold text-cyan-700 hover:bg-cyan-200 cursor-pointer">+</button>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+        }
+
+        // เปลี่ยนแปลงจำนวนสินค้าในตะกร้า
+        function changeQty(id, change, name, price) {
+            if (!cart[id]) {
+                cart[id] = { name: name, price: price, qty: 0 };
+            }
+            
+            cart[id].qty += change;
+            
+            if (cart[id].qty <= 0) {
+                delete cart[id];
+                document.getElementById(`qty-${id}`).innerText = 0;
+            } else {
+                document.getElementById(`qty-${id}`).innerText = cart[id].qty;
+            }
+
+            updateCartUI();
+        }
+
+        // อัปเดตหน้าตาตะกร้าสินค้าและการคำนวณเงินขั้นต่ำ
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+            
+            let total = 0;
+            let hasItems = false;
+
+            for (const id in cart) {
+                hasItems = true;
+                const item = cart[id];
+                total += item.price * item.qty;
+
+                const li = document.createElement('div');
+                li.className = "flex justify-between text-sm bg-slate-50 p-2 rounded-lg";
+                li.innerHTML = `
+                    <span class="text-slate-700">${item.name} <b class="text-cyan-600">x${item.qty}</b></span>
+                    <span class="font-semibold text-slate-800">${item.price * item.qty} บ.</span>
+                `;
+                cartItemsContainer.appendChild(li);
+            }
+
+            if (!hasItems) {
+                cartItemsContainer.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">ยังไม่มีอาหารในตะกร้า</p>';
+            }
+
+            document.getElementById('total-price').innerText = `${total} บ.`;
+
+            // ตรวจสอบเงื่อนไขราคาขั้นต่ำ 1,000 บาท
+            const minAlert = document.getElementById('minimum-alert');
+            const paymentSec = document.getElementById('payment-section');
+
+            if (total >= 1000) {
+                minAlert.classList.add('hidden');
+                paymentSec.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                minAlert.classList.remove('hidden');
+                paymentSec.classList.add('opacity-40', 'pointer-events-none');
+            }
+        }
+
+        // ฟังก์ชันเมื่อกดปุ่มชำระเงิน
+        function checkout() {
+            const selectedPayment = document.querySelector('input[name="payment-method"]:checked').value;
+            
+            alert(`🎉 สั่งอาหารสำเร็จ!\n📍 จัดส่งที่: ${selectedZone} หลังที่ ${selectedRoomNumber}\n💳 ช่องทางชำระเงิน: ${selectedPayment}\n\nขอบคุณที่ใช้บริการครับ!`);
+            
+            // รีเซ็ตหน้าเว็บหลังจากสั่งอาหารเสร็จ
+            window.location.reload();
+        }
+
+        renderMenu('pizza', 'kitchen-pizza');
+        renderMenu('burger', 'kitchen-burger');
+        renderMenu('proud', 'kitchen-proud');
+        renderMenu('thai', 'kitchen-thai');
+    </script>
+</body>
+</html><img width="554" height="554" alt="1000002927" src="https://github.com/user-attachments/assets/e3aff71a-d5ab-4532-8ff0-08155bac4336" />
